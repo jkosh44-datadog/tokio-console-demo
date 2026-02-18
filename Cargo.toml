@@ -12,10 +12,12 @@ name = "helloworld-client"
 path = "src/client.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 dd-trace = { git = "https://github.com/Datadog/dd-trace-rs", rev = "caf8ebfef95b33995be65e14b5fff3dc06cb4c6c", default-features = false }
 log = { version = "0.4.29", features = ["kv"] }
 metrics = "0.24.3"
 observability = { git = "ssh://git@github.com/DataDog/dd-source-mirror.git", rev = "308e5844292809637ac2a66c42b793755ccd91b8" }
+tempfile = "3"
 tokio = { version = "1.0", features = ["macros", "rt-multi-thread"] }
 tonic = "*"
 tonic-prost = "*"

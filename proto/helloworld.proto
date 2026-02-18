@@ -4,6 +4,27 @@ package helloworld;
 service Greeter {
   // Our SayHello rpc accepts HelloRequests and returns HelloReplies
   rpc SayHello (HelloRequest) returns (HelloReply);
+
+  // Sleeps
+  rpc Sleep (DemoRequest) returns (DemoReply);
+
+  // Blocks the tokio runtime
+  rpc BlockRuntime (DemoRequest) returns (DemoReply);
+
+  // Blocks the tokio runtime after yielding once
+  rpc BlockRuntimeWithYield (DemoRequest) returns (DemoReply);
+
+  // Spawns blocking tasks
+  rpc SpawnBlocking (DemoRequest) returns (DemoReply);
+
+  // Creates a deadlock
+  rpc Deadlock (DemoRequest) returns (DemoReply);
+
+  // Creates a task that is never ready
+  rpc Leak (DemoRequest) returns (DemoReply);
+
+  // Creates tokio resources
+  rpc Resources (DemoRequest) returns (DemoReply);
 }
 
 message HelloRequest {
@@ -15,3 +36,9 @@ message HelloReply {
   // Reply contains the greeting message
   string message = 1;
 }
+
+message DemoRequest {
+  uint64 id = 1;
+}
+
+message DemoReply {}
